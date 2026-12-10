@@ -1,3 +1,3 @@
-[_curator cache via jimfs](_curator%20cache%20via%20jimfs.md)
-[ddd specifications observability via CNF](_ddd%20specifications%20observability%20via%20CNF/README.md)
+## рецепты
 
+[making ddd specifications verbose with CNF](/recipes/making%20ddd%20specifications%20verbose%20with%20CNF.md) - specification pattern + КНФ = проще воспринимать в логах

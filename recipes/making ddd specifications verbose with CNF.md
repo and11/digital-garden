@@ -1,10 +1,7 @@
 ---
-status: 🌱 draft
+status: 🌿 done
 tags:
   - recipe
-  - testing
-created:
-  "{ date }":
 ---
 
 # making specification pattern more verbose via CNF 
