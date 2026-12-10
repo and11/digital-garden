@@ -15,7 +15,7 @@ created:
 
 ## Решение
 
-Ну собственно, КНФ- это то что мне видимо и надо. Буду использовать обычный [specification pattern с типовой обвязкой из AndSpec, OrSpec, NotSpec](examples/reconciler/commons/src/main/kotlin/io/github/and11/guarden/specs/Specification.kt)
+Ну собственно, КНФ- это то что мне видимо и надо. Буду использовать обычный [specification pattern с типовой обвязкой из AndSpec, OrSpec, NotSpec](/examples/reconciler/commons/src/main/kotlin/io/github/and11/guarden/specs/Specification.kt)
 
 ```kotlin
 fun interface Specification<T> {  
@@ -23,7 +23,7 @@ fun interface Specification<T> {
 }
 ```
 
-И далее попрошу ИИ написать мне преобразование к КНФ. Результат можно посмотреть здесь - [CnfCompiler](../../examples/reconciler/commons/src/main/kotlin/io/github/and11/guarden/specs/CnfCompiler.kt) с примером в unit тесте.
+И далее попрошу ИИ написать мне преобразование к КНФ. Результат можно посмотреть здесь - [CnfCompiler](/examples/reconciler/commons/src/main/kotlin/io/github/and11/guarden/specs/CnfCompiler.kt) с примером в unit тесте.
 
 Интересный момент - когда я попросил ИИ написать этот код, он предложил альтернативный ход:
 
@@ -31,4 +31,4 @@ fun interface Specification<T> {
 
 И далее привел сразу код, который получился даже компактнее. Но я призываю не срезать углы, поскольку для придуманного LLM алгоритма упрощения выражений необходимо будет каким-то образом привести доказательства его корректности, т.е. что он как минимум не искажает исходное выражение, ну и что полученный результат будет решать поставленную задачу. Доказать что исходная форма и полученная форма - можно, но зачем? Гораздо проще попросить сделать преобразование к КНФ, и доказать что полученный код является реализацией алгоритма приведения к КНФ, и это задача уже достаточно тривиальна.
 
-Я попросил gemini описать суть подхода здесь [README.cnf.ai](../../examples/reconciler/commons/README.cnf.ai.md)]
+Я попросил gemini описать суть подхода здесь [README.cnf.ai](/examples/reconciler/commons/README.cnf.ai.md)]
