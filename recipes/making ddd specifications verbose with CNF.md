@@ -15,7 +15,7 @@ created:
 
 ## Решение
 
-Ну собственно, КНФ- это то что мне видимо и надо. Буду использовать обычный [specification pattern с типовой обвязкой из AndSpec, OrSpec, NotSpec](../../examples/reconciler/commons/src/main/kotlin/io/github/and11/guarden/specs/Specification.kt)
+Ну собственно, КНФ- это то что мне видимо и надо. Буду использовать обычный [specification pattern с типовой обвязкой из AndSpec, OrSpec, NotSpec](examples/reconciler/commons/src/main/kotlin/io/github/and11/guarden/specs/Specification.kt)
 
 ```kotlin
 fun interface Specification<T> {  
