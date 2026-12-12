@@ -1,6 +1,6 @@
 ## Что такое реконсайлер
 
-В рассуждениях буду отталкиваться от модели, описанной в заметке [наивное определение k8s оператора](thoughts/k8s-operator-naive-definition.md)
+В рассуждениях буду отталкиваться от модели, описанной в заметке [наивное определение k8s оператора](/thoughts/k8s-operator-naive-definition.md)
 
 Как было ранее отмечено:
 
@@ -59,7 +59,8 @@ data class WorldModel (
 ```kotlin
 interface Intentions {
   fun reportResourceStatus( status: String)
-  fun startObservingResource( resourceAddress: String)
+  fun startObservingResource( address: ResourceAddress )
+  fun stopObservingResource( address: ResourceAddress )
 }
 ```
 
@@ -75,6 +76,38 @@ sealed class ReconciliationResult<T> {
 }
 
 fun<T> reconcile(model: WorldModel, intentions: Intentions) : ReconciliationResult<T>
+
+```
+
+Такая формулировка функции противоречит моему утверждению о ее чистоте. Тут вроде как есть сайдэффект в лице intentions. Это противоречие легко разрешить, если Intentions вместо интерфейса выразить например через command pattern, и сделать так, чтобы реконсайлер возвращал множество команд, которые необходимы для перевода модели в converged состояние.  В моем случае происходит примерно то же самое, т.к. реализация интерфейса - lazy и все действия выполняются в конце цикла реконсайла. Возможно я вернусь к функции с одним аргументом в дальнейшем, но пока я решил немного упростить реализацию реконсайлера, тем более что из этого представления легко сделать вот такой вариант:
+
+```kotlin
+sealed class IntentionCommand { 
+  data class StartObservingResource(
+     val address: ResourceAddress) : IntentionCommand() 
+  ...
+}
+
+class IntentionsViaCommandPattern : Intentions {
+  val commands = mutableListOf<IntentionCommand>()
+  fun startObservingResource( address: ResourceAddress ){
+    commands.add(StartObservingResource(address))
+  }
+}
+
+class ResultWIntentions<T>(
+  val commands: List<IntentionCommand>,
+  val payload: T) 
+  
+class PureFunctionReconciler<T>(
+  val delegate: (WorldModel, Intentions) -> ReconciliationResult<T>
+) { 
+  fun reconcile(model: WorldModel) : ReconciliationResult<ResultWIntentions<T>> {
+    val commands = IntentionsViaCommandPattern()
+    delegate(model, commands)
+    ...
+  }
+}
 
 ```
 
