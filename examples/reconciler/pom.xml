@@ -10,6 +10,8 @@
         <module>kvs-model</module>
         <module>kvs-reconciler</module>
         <module>kvs-k8s-model</module>
+        <module>kvs-josdk</module>
+        <module>kvs-jfr-model</module>
     </modules>
 
     <groupId>io.github.and11.guarden</groupId>

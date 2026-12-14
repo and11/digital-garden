@@ -1,12 +1,9 @@
 package io.github.and11.guarden.reconciler
 
-import io.github.and11.guarden.model.KVS
-
-data class WorldModel<T> (
-    val serviceId: T,
-
-    val resourceAddresses: Set<KVS.ResourceAddress>,
-
-    val reportedResourceValue: String? = null
-
+data class WorldModel<ID,ADDR,VALUE> (
+    val collectionId: ID,
+    val resources: Set<ADDR>,
+    val sliceData: Map<ADDR, VALUE>,
+    val sliceVersion: Long,
+    val isStale: Boolean
 )
