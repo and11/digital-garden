@@ -9,7 +9,7 @@
         <version>1.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>kvs-model</artifactId>
+    <artifactId>commons-reconciler</artifactId>
 
     <dependencyManagement>
         <dependencies>

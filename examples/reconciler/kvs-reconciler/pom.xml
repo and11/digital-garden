@@ -33,7 +33,7 @@
         </dependency>
         <dependency>
             <groupId>io.github.and11.guarden</groupId>
-            <artifactId>kvs-model</artifactId>
+            <artifactId>commons-reconciler</artifactId>
         </dependency>
     </dependencies>
     <build>

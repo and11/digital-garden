@@ -7,7 +7,7 @@
     <modules>
         <module>commons</module>
         <module>bom</module>
-        <module>kvs-model</module>
+        <module>commons-reconciler</module>
         <module>kvs-reconciler</module>
         <module>kvs-k8s-model</module>
         <module>kvs-josdk</module>

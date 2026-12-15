@@ -49,7 +49,7 @@ class JosdkKvsReconcilingFunction(
             isStale = false
         )
 
-        val specsM = SpecsModel(model = model, observer = )
+        val specsM = SpecsModel(model = model, observer = TODO())
 
         val result: ReconciliationResult<IntentionCommand, AcceptedState> = reconciler.reconcile(specsM, SimpleIntentions())
 
