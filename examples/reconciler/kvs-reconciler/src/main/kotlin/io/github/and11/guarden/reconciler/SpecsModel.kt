@@ -6,6 +6,7 @@ import io.github.and11.guarden.model.ResourceObservation
 import io.github.and11.guarden.model.ResourcesObserver
 import io.github.and11.guarden.specs.Specification
 
+// WorldModel + доп. ресурсы и интеграци + какие-то вычисляемые данные
 class SpecsModel<ID, ADDR, VALUE> (
     val model: WorldModel<ID, ADDR, VALUE>,
     observer: ResourcesObserver<ADDR,VALUE>

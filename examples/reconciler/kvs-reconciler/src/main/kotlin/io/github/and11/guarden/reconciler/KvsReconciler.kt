@@ -6,9 +6,9 @@ import io.github.and11.guarden.model.ReconciliationResult
 class KvsReconciler<I,A, V> {
     val specs = Specs<A,V>()
 
-    fun reconcile(worldModel: SpecsModel<I,A,V>, intentions: KvsIntentions<I,A,V>) : ReconciliationResult<IntentionCommand, AcceptedState> {
+    fun reconcile(specsModel: SpecsModel<I,A,V>, intentions: KvsIntentions<I,A,V>) : ReconciliationResult<IntentionCommand, AcceptedState> {
 
-        specs.modelIsConverged.isSatisfiedBy(worldModel)
+        specs.modelIsConverged.isSatisfiedBy(specsModel)
 
         //val commands = intentions.startObservingResource() + intentions.stopObservingResource()
 
